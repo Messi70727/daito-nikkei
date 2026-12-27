@@ -225,124 +225,185 @@ a {
 }
 .footer-bottom a { display: flex; align-items: center; gap: 9px; color: white; }
 
-/* Experiencia cinematográfica: escenas multicapa con profundidad y movimiento 3D. */
+/* Experiencia cinematográfica: fotografías de sushi con palitos, fondos y movimiento 3D. */
 .cinematic-section {
   height: 360svh;
-  min-height: 2400px;
+  min-height: 2250px;
   position: relative;
-  background: #101725;
   color: #f7f7f4;
+  background: #101725;
 }
 .cinematic-sticky {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 650px;
+  min-height: 620px;
   overflow: hidden;
   isolation: isolate;
-  perspective: 1400px;
-  background: radial-gradient(ellipse at 72% 48%, rgba(91,105,129,.24), transparent 42%), linear-gradient(125deg, #111a2a 0%, #202b40 54%, #111725 100%);
+  perspective: 1500px;
+  background: #101725;
 }
-.cinematic-sticky::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .2;
-  background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size: 70px 70px; mask-image: linear-gradient(90deg, transparent, black 45%, transparent);
+.cinematic-sticky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(7,12,20,.46), transparent 48%, rgba(7,12,20,.12)), linear-gradient(0deg, rgba(7,12,20,.42), transparent 32%, rgba(7,12,20,.2));
+}
+.cinematic-backdrop {
+  position: absolute;
+  inset: -3%;
+  z-index: 0;
+  will-change: opacity;
+}
+.backdrop-one {
+  background: radial-gradient(ellipse at 72% 46%, rgba(255,139,73,.38), transparent 36%), linear-gradient(120deg, #241d21 0%, #713c2e 48%, #151b28 100%);
+}
+.backdrop-two {
+  background: radial-gradient(ellipse at 68% 48%, rgba(232,125,53,.28), transparent 40%), linear-gradient(120deg, #100e10 0%, #36251f 52%, #111827 100%);
+}
+.backdrop-three {
+  background: radial-gradient(ellipse at 70% 45%, rgba(89,143,137,.28), transparent 38%), linear-gradient(120deg, #111d25 0%, #263f43 52%, #111725 100%);
 }
 .cinematic-topline, .cinematic-bottomline {
-  position: absolute; left: 7%; right: 7%; z-index: 8;
-  display: flex; justify-content: space-between; color: rgba(255,255,255,.62);
-  font-size: 9px; letter-spacing: 2px;
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.55);
+  font-size: 8px;
+  letter-spacing: 2px;
+  pointer-events: none;
 }
-.cinematic-topline { top: 34px; }
-.cinematic-bottomline { bottom: 34px; }
-.cinematic-intro-label {
-  position: absolute; z-index: 8; left: 10%; top: 17%;
-  display: flex; align-items: center; gap: 13px; color: var(--accent);
-  font-size: 9px; letter-spacing: 2.5px;
-}
+.cinematic-topline { top: 28px; }
+.cinematic-bottomline { bottom: 26px; }
 .cinematic-scene {
-  position: absolute; inset: 0; display: flex; align-items: center;
-  padding: 9% 10%; transform-style: preserve-3d; will-change: opacity;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: opacity;
 }
-.scene-one { z-index: 2; background: radial-gradient(ellipse at 72% 52%, rgba(188,93,61,.28), transparent 46%); }
-.scene-two { z-index: 3; background: radial-gradient(ellipse at 72% 52%, rgba(177,157,104,.26), transparent 46%); }
-.scene-three { z-index: 4; background: radial-gradient(ellipse at 72% 52%, rgba(76,132,147,.3), transparent 46%); }
-.cinematic-scene-copy { position: relative; z-index: 6; width: 43%; max-width: 570px; padding-top: 45px; }
-.scene-kicker { color: var(--accent); font-size: 9px; letter-spacing: 2.5px; }
+.scene-one { z-index: 3; }
+.scene-two { z-index: 4; }
+.scene-three { z-index: 5; }
+.cinematic-food-photo {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  width: min(61vw, 940px);
+  height: 112%;
+  max-height: 1080px;
+  object-fit: contain;
+  object-position: center;
+  transform-style: preserve-3d;
+  transform-origin: 52% 50%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 45px 65px rgba(0,0,0,.46)) saturate(1.08) contrast(1.03);
+  user-select: none;
+  -webkit-user-drag: none;
+  mask-image: radial-gradient(ellipse 74% 78% at 52% 50%, #000 54%, rgba(0,0,0,.94) 67%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 52% 50%, #000 54%, rgba(0,0,0,.94) 67%, transparent 100%);
+}
+.food-one { margin-top: -56%; }
+.food-two { margin-top: -56%; }
+.food-three { margin-top: -56%; }
+.cinematic-scene-copy {
+  position: absolute;
+  z-index: 7;
+  left: 7%;
+  bottom: 13%;
+  width: min(280px, 27vw);
+  padding: 15px 18px 16px;
+  border-left: 1px solid rgba(255,255,255,.58);
+  background: linear-gradient(90deg, rgba(8,13,21,.42), rgba(8,13,21,.12));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.scene-kicker {
+  color: rgba(255,255,255,.62);
+  font-size: 7px;
+  letter-spacing: 2px;
+}
 .cinematic-scene-copy h2 {
-  font-size: clamp(48px, 6.3vw, 92px); line-height: .92; letter-spacing: -4px;
-  font-weight: 500; margin: 25px 0 20px;
+  margin: 8px 0 5px;
+  font-size: clamp(20px, 2.3vw, 32px);
+  line-height: 1;
+  letter-spacing: -.8px;
+  font-weight: 500;
 }
-.cinematic-scene-copy h2 em { color: var(--accent); font-style: normal; }
-.cinematic-scene-copy p { max-width: 320px; color: #c2c8d1; font-size: 13px; line-height: 1.9; }
-.scene-index { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: rgba(255,255,255,.7); font-size: 10px; letter-spacing: 2px; }
-.scene-index i { width: 54px; height: 1px; background: var(--accent); }
-.cinematic-product {
-  position: absolute; width: min(58vw, 760px); height: min(72vh, 680px);
-  right: 2%; top: 50%; margin-top: min(-36vh, -340px);
-  transform-style: preserve-3d; perspective: 1400px; will-change: transform;
-  filter: drop-shadow(0 55px 55px rgba(0,0,0,.42));
+.cinematic-scene-copy h2 em { color: #e4bd8c; font-style: normal; }
+.cinematic-scene-copy p {
+  margin: 0;
+  color: rgba(255,255,255,.7);
+  font-size: 10px;
+  line-height: 1.5;
 }
-.product-layer {
-  position: absolute; display: block; background-size: cover; background-position: center;
-  transform-style: preserve-3d; will-change: transform; overflow: hidden;
+.scene-index {
+  position: absolute;
+  z-index: 8;
+  right: 7%;
+  bottom: 14%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,.62);
+  font-size: 8px;
+  letter-spacing: 2px;
 }
-.product-main {
-  width: 74%; height: 76%; left: 15%; top: 11%; z-index: 2;
-  border: 1px solid rgba(255,255,255,.42); border-radius: 5px;
-  box-shadow: 0 35px 90px rgba(0,0,0,.5), 0 0 0 12px rgba(255,255,255,.035);
-  transform: rotateY(-12deg) rotateZ(-5deg) translateZ(55px);
-}
-.product-float {
-  width: 36%; height: 38%; z-index: 4; border: 1px solid rgba(255,255,255,.5);
-  border-radius: 4px; box-shadow: 0 28px 55px rgba(0,0,0,.48);
-}
-.float-one-a { left: 0; top: 5%; background-image: url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=90"); transform: rotate(-13deg) translateZ(150px); }
-.float-one-b { right: 0; bottom: 2%; background-image: url("https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=700&q=90"); transform: rotate(11deg) translateZ(220px); }
-.main-one { background-image: url("https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1400&q=90"); }
-.float-two-a { left: 0; top: 4%; background-image: url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=90"); transform: rotate(13deg) translateZ(170px); }
-.float-two-b { right: 0; bottom: 0; background-image: url("https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=700&q=90"); transform: rotate(-12deg) translateZ(230px); }
-.main-two { background-image: url("https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=1400&q=90"); }
-.float-three-a { left: 0; top: 3%; background-image: url("https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=90"); transform: rotate(-15deg) translateZ(160px); }
-.float-three-b { right: 0; bottom: 1%; background-image: url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=90"); transform: rotate(12deg) translateZ(220px); }
-.main-three { background-image: url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=90"); }
-.product-glow { position: absolute; width: 65%; height: 22%; left: 18%; bottom: 0; z-index: 0; background: rgba(202,157,104,.25); filter: blur(65px); border-radius: 50%; transform: translateZ(-80px); }
-.scene-side-note {
-  position: absolute; right: 3%; top: 50%; writing-mode: vertical-rl;
-  color: rgba(255,255,255,.45); font-size: 8px; letter-spacing: 3px;
-}
+.scene-index i { width: 34px; height: 1px; background: rgba(255,255,255,.5); }
 .cinematic-progress {
-  position: absolute; z-index: 10; bottom: 0; left: 0; right: 0; height: 3px;
-  background: var(--accent); transform-origin: 0 50%;
+  position: absolute;
+  z-index: 12;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #d8b58a;
+  transform-origin: 0 50%;
 }
 @media (max-width: 900px) {
-  .cinematic-product { width: 62vw; right: -2%; }
-  .cinematic-scene-copy { width: 47%; }
+  .cinematic-food-photo { left: 46%; width: 72vw; }
+  .cinematic-scene-copy { left: 5%; bottom: 11%; }
 }
 @media (max-width: 650px) {
-  .cinematic-section { height: 310svh; min-height: 2050px; }
-  .cinematic-sticky { min-height: 620px; }
-  .cinematic-topline, .cinematic-bottomline { left: 6%; right: 6%; font-size: 7px; letter-spacing: 1.2px; }
-  .cinematic-topline { top: 22px; }
-  .cinematic-bottomline { bottom: 22px; }
-  .cinematic-intro-label { left: 7%; top: 13%; font-size: 7px; letter-spacing: 1.5px; }
-  .cinematic-scene { align-items: flex-start; padding: 0 7%; }
-  .cinematic-scene-copy { width: 100%; padding-top: 21vh; }
-  .cinematic-scene-copy h2 { font-size: clamp(40px, 11vw, 62px); letter-spacing: -2.5px; margin: 16px 0 10px; max-width: 95%; }
-  .cinematic-scene-copy p { font-size: 11px; max-width: 260px; }
-  .scene-kicker { font-size: 7px; letter-spacing: 1.5px; }
-  .scene-index { margin-top: 18px; }
-  .cinematic-product { width: 100vw; height: 48vh; max-height: 410px; right: -8%; top: auto; bottom: 7%; margin-top: 0; }
-  .product-main { width: 70%; height: 76%; left: 16%; top: 10%; }
-  .product-float { width: 35%; height: 38%; }
-  .scene-side-note { right: 3%; top: 60%; font-size: 6px; }
+  .cinematic-section { height: 330svh; min-height: 1980px; }
+  .cinematic-sticky { min-height: 590px; }
+  .cinematic-topline, .cinematic-bottomline { left: 6%; right: 6%; font-size: 6px; letter-spacing: 1.2px; }
+  .cinematic-topline { top: 20px; }
+  .cinematic-bottomline { bottom: 19px; }
+  .cinematic-sticky::after { background: linear-gradient(0deg, rgba(7,12,20,.48), transparent 45%, rgba(7,12,20,.12)); }
+  .cinematic-food-photo {
+    left: 50%;
+    top: 42%;
+    width: 112vw;
+    height: 78%;
+    max-height: 650px;
+    margin-top: -39%;
+    object-fit: contain;
+  }
+  .food-one, .food-two, .food-three { margin-top: -39%; }
+  .cinematic-scene-copy {
+    left: 6%;
+    bottom: 11%;
+    width: min(230px, 65vw);
+    padding: 11px 13px 12px;
+  }
+  .scene-kicker { font-size: 6px; letter-spacing: 1.4px; }
+  .cinematic-scene-copy h2 { font-size: 23px; margin: 7px 0 4px; }
+  .cinematic-scene-copy p { font-size: 9px; }
+  .scene-index { right: 6%; bottom: 12%; font-size: 7px; }
+  .scene-index i { width: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cinematic-section { height: auto; min-height: 0; }
-  .cinematic-sticky { position: relative; height: auto; min-height: 0; padding: 100px 0; }
-  .cinematic-scene { position: relative; min-height: 680px; opacity: 1 !important; }
-  .cinematic-product { transform: none !important; }
+  .cinematic-sticky { position: relative; height: auto; min-height: 0; padding: 80px 0; }
+  .cinematic-scene { position: relative; min-height: 620px; opacity: 1 !important; }
+  .cinematic-food-photo { position: absolute; }
 }
 
 @keyframes cue {
