@@ -1,4 +1,6 @@
-﻿import Image from "next/image";
+"use client";
+
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
@@ -8,6 +10,13 @@ import {
   ShoppingBag,
   Sparkles,
 } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { useRef } from "react";
 
 const experiences = [
   {
@@ -30,11 +39,126 @@ const experiences = [
   },
 ];
 
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 42 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: reduceMotion ? 0 : 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function ScrollHero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.32]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const contentY = useTransform(scrollYProgress, [0, 0.72], ["0%", "-28%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.52, 0.78], [1, 1, 0]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.55], [1, 0.88]);
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.72]);
+
+  return (
+    <section className="hero-scroll" id="inicio" ref={sectionRef}>
+      <div className="hero-sticky">
+        <motion.div
+          className="hero-image"
+          style={reduceMotion ? undefined : { scale: imageScale, y: imageY }}
+        />
+        <motion.div
+          className="hero-overlay"
+          style={reduceMotion ? undefined : { opacity: overlayOpacity }}
+        />
+
+        <motion.div
+          className="hero-content"
+          style={
+            reduceMotion
+              ? undefined
+              : { y: contentY, opacity: contentOpacity, scale: titleScale }
+          }
+        >
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            EXPERIENCIA GASTRONÓMICA NIKKEI
+          </div>
+
+          <h1>
+            THE ART
+            <br />
+            OF <span>NIKKEI.</span>
+          </h1>
+
+          <p className="hero-description">
+            Tradición japonesa. Alma peruana.
+            <br />
+            Una experiencia que merece ser descubierta.
+          </p>
+
+          <div className="hero-actions">
+            <a href="#carta" className="button-primary">
+              DESCUBRIR DAITO
+              <ArrowUpRight size={17} />
+            </a>
+            <a href="#nosotros" className="button-text">
+              CONÓCENOS
+              <ArrowDown size={15} />
+            </a>
+          </div>
+        </motion.div>
+
+        <div className="hero-bottom">
+          <span>JAPANESE INSPIRATION · PERUVIAN SOUL</span>
+          <span className="hero-index">01 — 03</span>
+        </div>
+
+        <div className="hero-vertical">DAITO NIKKEI · CHINCHA</div>
+        <motion.div
+          className="scroll-progress"
+          style={reduceMotion ? undefined : { scaleX: scrollYProgress }}
+        />
+        <div className="scroll-cue">
+          <span>SCROLL PARA DESCUBRIR</span>
+          <ArrowDown size={14} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
+  const introPhotoRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress: photoProgress } = useScroll({
+    target: introPhotoRef,
+    offset: ["start end", "end start"],
+  });
+  const photoY = useTransform(photoProgress, [0, 1], ["-7%", "7%"]);
+
   return (
     <main>
       <header className="navbar">
-        <a href="#" className="brand">
+        <a href="#inicio" className="brand">
           <Image
             src="/images/logo-daito.webp"
             alt="Daito Nikkei"
@@ -66,47 +190,7 @@ export default function Home() {
         </a>
       </header>
 
-      <section className="hero" id="inicio">
-        <div className="hero-image" />
-        <div className="hero-overlay" />
-
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="eyebrow-line" />
-            EXPERIENCIA GASTRONÓMICA NIKKEI
-          </div>
-
-          <h1>
-            THE ART
-            <br />
-            OF <span>NIKKEI.</span>
-          </h1>
-
-          <p className="hero-description">
-            Tradición japonesa. Alma peruana.
-            <br />
-            Una experiencia que merece ser descubierta.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#carta" className="button-primary">
-              DESCUBRIR DAITO
-              <ArrowUpRight size={17} />
-            </a>
-            <a href="#nosotros" className="button-text">
-              CONÓCENOS
-              <ArrowDown size={15} />
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-bottom">
-          <span>JAPANESE INSPIRATION · PERUVIAN SOUL</span>
-          <span className="hero-index">01 — 03</span>
-        </div>
-
-        <div className="hero-vertical">DAITO NIKKEI · CHINCHA</div>
-      </section>
+      <ScrollHero />
 
       <section className="intro section-padding" id="nosotros">
         <div className="section-label">
@@ -115,30 +199,33 @@ export default function Home() {
         </div>
 
         <div className="intro-grid">
-          <div>
+          <Reveal>
             <p className="overline">MÁS QUE UNA COMIDA</p>
             <h2>
               EL ENCUENTRO
               <br />
               DE <span>DOS MUNDOS.</span>
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="intro-copy">
+          <Reveal className="intro-copy" delay={0.15}>
             <Sparkles size={22} strokeWidth={1.3} />
             <p>
-              Daito es un espacio donde la inspiración japonesa y la
-              esencia peruana se encuentran para crear algo especial.
-              Cada visita es una invitación a descubrir nuevos sabores
-              y disfrutar el momento.
+              Daito es un espacio donde la inspiración japonesa y la esencia
+              peruana se encuentran para crear algo especial. Cada visita es
+              una invitación a descubrir nuevos sabores y disfrutar el momento.
             </p>
             <a href="#contacto" className="inline-link">
               DESCUBRE NUESTRA ESENCIA <ArrowRight size={16} />
             </a>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="intro-photo">
+        <div className="intro-photo" ref={introPhotoRef}>
+          <motion.div
+            className="intro-photo-image"
+            style={reduceMotion ? undefined : { y: photoY }}
+          />
           <div className="intro-photo-caption">
             <span>DAITO NIKKEI</span>
             <span>THE ART OF FLAVOR</span>
@@ -153,33 +240,39 @@ export default function Home() {
         </div>
 
         <div className="experience-heading">
-          <h2>
-            HECHO PARA
-            <br />
-            <span>DISFRUTARSE.</span>
-          </h2>
-          <p>
-            Los pequeños detalles construyen las grandes experiencias.
-            Descubre lo que hace especial a Daito.
-          </p>
+          <Reveal>
+            <h2>
+              HECHO PARA
+              <br />
+              <span>DISFRUTARSE.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p>
+              Los pequeños detalles construyen las grandes experiencias.
+              Descubre lo que hace especial a Daito.
+            </p>
+          </Reveal>
         </div>
 
         <div className="experience-grid">
-          {experiences.map((item) => (
-            <article className="experience-card" key={item.number}>
-              <span className="card-number">{item.number}</span>
-              <div className="card-divider" />
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <ArrowUpRight className="card-arrow" size={21} />
-            </article>
+          {experiences.map((item, index) => (
+            <Reveal key={item.number} delay={index * 0.12}>
+              <article className="experience-card">
+                <span className="card-number">{item.number}</span>
+                <div className="card-divider" />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <ArrowUpRight className="card-arrow" size={21} />
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="menu-section section-padding" id="carta">
         <div className="menu-background" />
-        <div className="menu-content">
+        <Reveal className="menu-content">
           <p className="overline">DESCUBRE NUESTRA PROPUESTA</p>
           <h2>
             TU PRÓXIMO
@@ -187,11 +280,11 @@ export default function Home() {
             ANTOJO <span>TE ESPERA.</span>
           </h2>
           <p>
-            Estamos preparando nuestra carta digital para que puedas
-            descubrir nuestros productos y pedirlos desde donde estés.
+            Estamos preparando nuestra carta digital para que puedas descubrir
+            nuestros productos y pedirlos desde donde estés.
           </p>
           <span className="coming-soon">CARTA DIGITAL · PRÓXIMAMENTE</span>
-        </div>
+        </Reveal>
       </section>
 
       <footer className="footer section-padding" id="contacto">
@@ -228,4 +321,3 @@ export default function Home() {
     </main>
   );
 }
-
