@@ -63,7 +63,7 @@ function Reveal({
   );
 }
 
-function ScrollHero() {
+function CinematicExperience() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -71,90 +71,83 @@ function ScrollHero() {
     offset: ["start start", "end end"],
   });
 
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.32]);
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const contentY = useTransform(scrollYProgress, [0, 0.72], ["0%", "-28%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.52, 0.78], [1, 1, 0]);
-  const titleScale = useTransform(scrollYProgress, [0, 0.55], [1, 0.88]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.72]);
+  const sceneOneOpacity = useTransform(scrollYProgress, [0, 0.24, 0.39], [1, 1, 0]);
+  const sceneTwoOpacity = useTransform(scrollYProgress, [0.27, 0.43, 0.62, 0.76], [0, 1, 1, 0]);
+  const sceneThreeOpacity = useTransform(scrollYProgress, [0.64, 0.8, 1], [0, 1, 1]);
+  const sceneOneScale = useTransform(scrollYProgress, [0, 0.38], [0.78, 1.22]);
+  const sceneTwoScale = useTransform(scrollYProgress, [0.27, 0.76], [0.72, 1.18]);
+  const sceneThreeScale = useTransform(scrollYProgress, [0.64, 1], [0.76, 1.16]);
+  const sceneOneRotate = useTransform(scrollYProgress, [0, 0.38], [-9, 5]);
+  const sceneTwoRotate = useTransform(scrollYProgress, [0.27, 0.76], [8, -5]);
+  const sceneThreeRotate = useTransform(scrollYProgress, [0.64, 1], [-7, 4]);
+  const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section className="hero-scroll" id="inicio" ref={sectionRef}>
-      <div className="hero-sticky">
-        <motion.div
-          className="hero-image"
-          style={reduceMotion ? undefined : { scale: imageScale, y: imageY }}
-        />
-        <motion.div
-          className="hero-overlay"
-          style={reduceMotion ? undefined : { opacity: overlayOpacity }}
-        />
+    <section className="cinematic-section" id="experiencia-cinematografica" ref={sectionRef}>
+      <div className="cinematic-sticky">
+        <div className="cinematic-topline">
+          <span>DAITO NIKKEI</span>
+          <span>UNA EXPERIENCIA EN MOVIMIENTO</span>
+        </div>
 
-        <motion.div
-          className="hero-content"
-          style={
-            reduceMotion
-              ? undefined
-              : { y: contentY, opacity: contentOpacity, scale: titleScale }
-          }
-        >
-          <div className="eyebrow">
-            <span className="eyebrow-line" />
-            EXPERIENCIA GASTRONÓMICA NIKKEI
+        <div className="cinematic-intro-label">
+          <span className="eyebrow-line" />
+          DESCUBRE EL UNIVERSO DAITO
+        </div>
+
+        <motion.div className="cinematic-scene scene-one" style={reduceMotion ? undefined : { opacity: sceneOneOpacity }}>
+          <div className="cinematic-scene-copy">
+            <span className="scene-kicker">01 / FRESCURA QUE INSPIRA</span>
+            <h2>EL ARTE DEL <em>SALMÓN.</em></h2>
+            <p>Texturas, color y equilibrio en cada detalle.</p>
           </div>
-
-          <h1>
-            THE ART
-            <br />
-            OF <span>NIKKEI.</span>
-          </h1>
-
-          <p className="hero-description">
-            Tradición japonesa. Alma peruana.
-            <br />
-            Una experiencia que merece ser descubierta.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#carta" className="button-primary">
-              DESCUBRIR DAITO
-              <ArrowUpRight size={17} />
-            </a>
-            <a href="#nosotros" className="button-text">
-              CONÓCENOS
-              <ArrowDown size={15} />
-            </a>
-          </div>
+          <motion.div className="cinematic-product product-one" style={reduceMotion ? undefined : { scale: sceneOneScale, rotate: sceneOneRotate }}>
+            <div className="product-image image-one" />
+            <span className="product-orbit orbit-one" />
+            <span className="product-orbit orbit-two" />
+          </motion.div>
+          <span className="scene-side-note">JAPANESE CRAFT · PERUVIAN SOUL</span>
         </motion.div>
 
-        <div className="hero-bottom">
-          <span>JAPANESE INSPIRATION · PERUVIAN SOUL</span>
-          <span className="hero-index">01 — 03</span>
-        </div>
+        <motion.div className="cinematic-scene scene-two" style={reduceMotion ? undefined : { opacity: sceneTwoOpacity }}>
+          <div className="cinematic-scene-copy">
+            <span className="scene-kicker">02 / EQUILIBRIO PERFECTO</span>
+            <h2>UNA NUEVA <em>DIMENSIÓN.</em></h2>
+            <p>Una combinación de sabores que despierta los sentidos.</p>
+          </div>
+          <motion.div className="cinematic-product product-two" style={reduceMotion ? undefined : { scale: sceneTwoScale, rotate: sceneTwoRotate }}>
+            <div className="product-image image-two" />
+            <span className="product-orbit orbit-one" />
+            <span className="product-orbit orbit-two" />
+          </motion.div>
+          <span className="scene-side-note">TEXTURE · FORM · FLAVOR</span>
+        </motion.div>
 
-        <div className="hero-vertical">DAITO NIKKEI · CHINCHA</div>
-        <motion.div
-          className="scroll-progress"
-          style={reduceMotion ? undefined : { scaleX: scrollYProgress }}
-        />
-        <div className="scroll-cue">
-          <span>SCROLL PARA DESCUBRIR</span>
-          <ArrowDown size={14} />
+        <motion.div className="cinematic-scene scene-three" style={reduceMotion ? undefined : { opacity: sceneThreeOpacity }}>
+          <div className="cinematic-scene-copy">
+            <span className="scene-kicker">03 / EL PLACER DE COMPARTIR</span>
+            <h2>EL MOMENTO <em>ES TUYO.</em></h2>
+            <p>Déjate llevar por una experiencia hecha para disfrutar.</p>
+          </div>
+          <motion.div className="cinematic-product product-three" style={reduceMotion ? undefined : { scale: sceneThreeScale, rotate: sceneThreeRotate }}>
+            <div className="product-image image-three" />
+            <span className="product-orbit orbit-one" />
+            <span className="product-orbit orbit-two" />
+          </motion.div>
+          <span className="scene-side-note">THE ART OF NIKKEI</span>
+        </motion.div>
+
+        <div className="cinematic-bottomline">
+          <span>DESPLÁZATE PARA EXPLORAR</span>
+          <span>SCROLL EXPERIENCE&nbsp;&nbsp; 01 — 03</span>
         </div>
+        <motion.div className="cinematic-progress" style={reduceMotion ? undefined : { scaleX: progressScale }} />
       </div>
     </section>
   );
 }
 
 export default function Home() {
-  const introPhotoRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress: photoProgress } = useScroll({
-    target: introPhotoRef,
-    offset: ["start end", "end start"],
-  });
-  const photoY = useTransform(photoProgress, [0, 1], ["-7%", "7%"]);
-
   return (
     <main>
       <header className="navbar">
@@ -190,7 +183,34 @@ export default function Home() {
         </a>
       </header>
 
-      <ScrollHero />
+      <section className="hero-static" id="inicio">
+        <div className="hero-static-image" />
+        <div className="hero-static-overlay" />
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            EXPERIENCIA GASTRONÓMICA NIKKEI
+          </div>
+          <h1>THE ART<br />OF <span>NIKKEI.</span></h1>
+          <p className="hero-description">
+            Tradición japonesa. Alma peruana.<br />
+            Una experiencia que merece ser descubierta.
+          </p>
+          <div className="hero-actions">
+            <a href="#experiencia-cinematografica" className="button-primary">
+              DESCUBRIR DAITO <ArrowUpRight size={17} />
+            </a>
+            <a href="#nosotros" className="button-text">
+              CONÓCENOS <ArrowDown size={15} />
+            </a>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <span>JAPANESE INSPIRATION · PERUVIAN SOUL</span>
+          <span className="hero-index">01 — 03</span>
+        </div>
+        <div className="hero-vertical">DAITO NIKKEI · CHINCHA</div>
+      </section>
 
       <section className="intro section-padding" id="nosotros">
         <div className="section-label">
@@ -221,17 +241,16 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="intro-photo" ref={introPhotoRef}>
-          <motion.div
-            className="intro-photo-image"
-            style={reduceMotion ? undefined : { y: photoY }}
-          />
+        <div className="intro-photo">
+          <div className="intro-photo-image" />
           <div className="intro-photo-caption">
             <span>DAITO NIKKEI</span>
             <span>THE ART OF FLAVOR</span>
           </div>
         </div>
       </section>
+
+      <CinematicExperience />
 
       <section className="experience section-padding">
         <div className="section-label">
