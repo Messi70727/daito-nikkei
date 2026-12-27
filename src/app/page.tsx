@@ -15,8 +15,9 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
+  useMotionValueEvent,
 } from "motion/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 const experiences = [
   {
@@ -66,96 +67,122 @@ function Reveal({
 function CinematicExperience() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [frame, setFrame] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  const sceneOneOpacity = useTransform(scrollYProgress, [0, 0.24, 0.37], [1, 1, 0]);
-  const sceneTwoOpacity = useTransform(scrollYProgress, [0.29, 0.43, 0.64, 0.77], [0, 1, 1, 0]);
-  const sceneThreeOpacity = useTransform(scrollYProgress, [0.69, 0.83, 1], [0, 1, 1]);
-  const sceneOneScale = useTransform(scrollYProgress, [0, 0.37], [0.78, 1.13]);
-  const sceneTwoScale = useTransform(scrollYProgress, [0.29, 0.77], [0.76, 1.14]);
-  const sceneThreeScale = useTransform(scrollYProgress, [0.69, 1], [0.78, 1.13]);
-  const sceneOneX = useTransform(scrollYProgress, [0, 0.37], [150, -100]);
-  const sceneTwoX = useTransform(scrollYProgress, [0.29, 0.77], [-130, 90]);
-  const sceneThreeX = useTransform(scrollYProgress, [0.69, 1], [130, -100]);
-  const sceneOneRotateY = useTransform(scrollYProgress, [0, 0.37], [-18, 13]);
-  const sceneTwoRotateY = useTransform(scrollYProgress, [0.29, 0.77], [17, -13]);
-  const sceneThreeRotateY = useTransform(scrollYProgress, [0.69, 1], [-16, 12]);
-  const sceneOneRotateZ = useTransform(scrollYProgress, [0, 0.37], [-7, 5]);
-  const sceneTwoRotateZ = useTransform(scrollYProgress, [0.29, 0.77], [6, -5]);
-  const sceneThreeRotateZ = useTransform(scrollYProgress, [0.69, 1], [-6, 5]);
-  const sceneOneY = useTransform(scrollYProgress, [0, 0.37], [45, -25]);
-  const sceneTwoY = useTransform(scrollYProgress, [0.29, 0.77], [55, -35]);
-  const sceneThreeY = useTransform(scrollYProgress, [0.69, 1], [40, -25]);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (reduceMotion) return;
+    const nextFrame = Math.min(8, Math.max(0, Math.round(latest * 8)));
+    setFrame((current) => (current === nextFrame ? current : nextFrame));
+  });
+
+  const objectScale = useTransform(scrollYProgress, [0, 0.42, 1], [0.72, 1.08, 1.22]);
+  const objectX = useTransform(scrollYProgress, [0, 0.5, 1], [170, 0, -115]);
+  const objectY = useTransform(scrollYProgress, [0, 0.5, 1], [85, -10, -65]);
+  const objectRotateX = useTransform(scrollYProgress, [0, 0.5, 1], [18, -8, 14]);
+  const objectRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-28, 8, 30]);
+  const objectRotateZ = useTransform(scrollYProgress, [0, 0.5, 1], [-12, 3, 9]);
+  const shadowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.62, 1.12, 1.35]);
+  const shadowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.22, 0.48, 0.16]);
+  const backgroundWarmth = useTransform(scrollYProgress, [0, 0.48, 1], [0.15, 0.8, 0.3]);
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  const row = Math.floor(frame / 3);
+  const column = frame % 3;
+  const framePosition = `${column * 50}% ${row * 50}%`;
+
   return (
-    <section className="cinematic-section" id="experiencia-cinematografica" ref={sectionRef}>
+    <section
+      className="cinematic-section"
+      id="experiencia-cinematografica"
+      ref={sectionRef}
+    >
       <div className="cinematic-sticky">
-        <motion.div className="cinematic-backdrop backdrop-one" style={reduceMotion ? undefined : { opacity: sceneOneOpacity }} />
-        <motion.div className="cinematic-backdrop backdrop-two" style={reduceMotion ? undefined : { opacity: sceneTwoOpacity }} />
-        <motion.div className="cinematic-backdrop backdrop-three" style={reduceMotion ? undefined : { opacity: sceneThreeOpacity }} />
+        <div className="cinematic-backdrop cinematic-backdrop-base" />
+        <motion.div
+          className="cinematic-backdrop cinematic-backdrop-glow"
+          style={reduceMotion ? undefined : { opacity: backgroundWarmth }}
+        />
+        <div className="cinematic-light cinematic-light-left" />
+        <div className="cinematic-light cinematic-light-right" />
 
         <div className="cinematic-topline">
           <span>DAITO NIKKEI</span>
-          <span>UNA EXPERIENCIA EN MOVIMIENTO</span>
+          <span>THE ART OF NIKKEI</span>
         </div>
 
-        <motion.div className="cinematic-scene scene-one" style={reduceMotion ? undefined : { opacity: sceneOneOpacity }}>
-          <motion.img
-            className="cinematic-food-photo food-one"
-            src="https://images.pexels.com/photos/7717542/pexels-photo-7717542.jpeg?auto=compress&cs=tinysrgb&w=1800"
-            alt="Nigiri de salmón sostenido con palitos"
-            style={reduceMotion ? undefined : { scale: sceneOneScale, x: sceneOneX, y: sceneOneY, rotateY: sceneOneRotateY, rotateZ: sceneOneRotateZ }}
-            draggable="false"
+        <div className="cinematic-product-stage">
+          <motion.div
+            className="sushi-shadow"
+            style={
+              reduceMotion
+                ? undefined
+                : { scaleX: shadowScale, opacity: shadowOpacity }
+            }
           />
-          <div className="cinematic-scene-copy">
-            <span className="scene-kicker">01 / REFERENCIA VISUAL</span>
-            <h2>NIGIRI <em>SALMÓN</em></h2>
-            <p>Una pieza, todo el protagonismo.</p>
-          </div>
-          <span className="scene-index">01 <i /> 03</span>
-        </motion.div>
+          <motion.div
+            className="sushi-object"
+            style={
+              reduceMotion
+                ? undefined
+                : {
+                    scale: objectScale,
+                    x: objectX,
+                    y: objectY,
+                    rotateX: objectRotateX,
+                    rotateY: objectRotateY,
+                    rotateZ: objectRotateZ,
+                  }
+            }
+          >
+            <div
+              className="sushi-sprite-frame"
+              style={{ backgroundPosition: framePosition }}
+              role="img"
+              aria-label="Nigiri de salmón sujeto por palitos de madera, visto en distintas perspectivas"
+            />
+          </motion.div>
 
-        <motion.div className="cinematic-scene scene-two" style={reduceMotion ? undefined : { opacity: sceneTwoOpacity }}>
-          <motion.img
-            className="cinematic-food-photo food-two"
-            src="https://images.pexels.com/photos/35981912/pexels-photo-35981912.jpeg?auto=compress&cs=tinysrgb&w=1800"
-            alt="Nigiri de langostino sostenido con palitos"
-            style={reduceMotion ? undefined : { scale: sceneTwoScale, x: sceneTwoX, y: sceneTwoY, rotateY: sceneTwoRotateY, rotateZ: sceneTwoRotateZ }}
-            draggable="false"
+          <motion.div
+            className="cinematic-particle particle-one"
+            style={reduceMotion ? undefined : { y: objectY, x: objectX }}
           />
-          <div className="cinematic-scene-copy">
-            <span className="scene-kicker">02 / REFERENCIA VISUAL</span>
-            <h2>NIGIRI <em>EBI</em></h2>
-            <p>Textura, contraste y movimiento.</p>
-          </div>
-          <span className="scene-index">02 <i /> 03</span>
-        </motion.div>
+          <motion.div
+            className="cinematic-particle particle-two"
+            style={reduceMotion ? undefined : { y: objectY, x: objectX }}
+          />
+          <motion.div
+            className="cinematic-particle particle-three"
+            style={reduceMotion ? undefined : { y: objectY, x: objectX }}
+          />
+          <div className="cinematic-particle particle-four" />
+          <div className="cinematic-particle particle-five" />
+        </div>
 
-        <motion.div className="cinematic-scene scene-three" style={reduceMotion ? undefined : { opacity: sceneThreeOpacity }}>
-          <motion.img
-            className="cinematic-food-photo food-three"
-            src="https://images.pexels.com/photos/29408762/pexels-photo-29408762.jpeg?auto=compress&cs=tinysrgb&w=1800"
-            alt="Roll de sushi sostenido con palitos"
-            style={reduceMotion ? undefined : { scale: sceneThreeScale, x: sceneThreeX, y: sceneThreeY, rotateY: sceneThreeRotateY, rotateZ: sceneThreeRotateZ }}
-            draggable="false"
-          />
-          <div className="cinematic-scene-copy">
-            <span className="scene-kicker">03 / REFERENCIA VISUAL</span>
-            <h2>SUSHI <em>ROLL</em></h2>
-            <p>Una nueva perspectiva en cada bocado.</p>
-          </div>
-          <span className="scene-index">03 <i /> 03</span>
-        </motion.div>
+        <div className="cinematic-scene-copy">
+          <span className="scene-kicker">01 / EXPERIENCIA NIKKEI</span>
+          <h2>NIGIRI <em>SALMÓN</em></h2>
+          <p>Frescura en cada bocado.</p>
+        </div>
+
+        <div className="cinematic-side-note">
+          <span>01</span>
+          <i />
+          <span>09</span>
+        </div>
 
         <div className="cinematic-bottomline">
-          <span>DESLIZA PARA DESCUBRIR</span>
-          <span>SCROLL EXPERIENCE&nbsp;&nbsp; 01 — 03</span>
+          <span>DESLIZA PARA EXPLORAR</span>
+          <span>UNA NUEVA PERSPECTIVA</span>
         </div>
-        <motion.div className="cinematic-progress" style={reduceMotion ? undefined : { scaleX: progressScale }} />
+        <motion.div
+          className="cinematic-progress"
+          style={reduceMotion ? undefined : { scaleX: progressScale }}
+        />
       </div>
     </section>
   );
